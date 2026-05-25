@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>South Asian University | Official Academic Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght=0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .serif-title { font-family: 'Playfair Display', serif; }
+        
+        /* Algerian Structural Style Simulation */
+        .algerian-style {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.08em;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+        }
+        
+        /* Smooth Custom Cubic Bezier Transitions */
+        .smooth-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Continuous pulse animation for active elements */
+        @keyframes customPulse {
+            0%, 100__ { opacity: 0.7; }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        .pulse-active { animation: customPulse 2s infinite ease-in-out; }
+
+        /* Custom scrollbar for research paper list */
+        .custom-scroll::-webkit-scrollbar { width: 5px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #F1F5F9; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #0284c7; }
+
+        /* ==========================================================================
+           INTEGRATED NEON BORDER LIGHT ENGINE (LIGHT THEME OPTIMIZED)
+           ========================================================================== */
+        .neon-dept-btn {
+            position: relative;
+            display: inline-block;
+            color: var(--neon-color, #0284c7);
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: 0.5s;
+            letter-spacing: 2px;
+            overflow: hidden;
+            background: #FFFFFF;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        /* Hover Glow Physics Configuration */
+        .neon-dept-btn:hover {
+            background: var(--neon-color, #0284c7);
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05),
+                        0 0 15px var(--neon-color, #0284c7);
+        }
+
+        /* State lock design when a specific department filter remains selected */
+        .neon-dept-btn.active-lock {
+            background: var(--neon-color, #0284c7);
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1),
+                        0 0 20px var(--neon-color, #0284c7);
+            font-weight: 700;
+        }
+
+        /* Laser Line Core Geometry */
+        .neon-dept-btn span {
+            position: absolute;
+            display: block;
+        }
+
+        /* Top Border running from Left to Right */
+        .neon-dept-btn span:nth-child(1) {
+            top: 0; left: -100%;
+            width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-color, #0284c7));
+            animation: neon-loop-top 1.5s linear infinite;
+        }
+        @keyframes neon-loop-top {
+            0% { left: -100%; }
+            50%, 100% { left: 100%; }
+        }
+
+        /* Right Border running from Top to Bottom */
+        .neon-dept-btn span:nth-child(2) {
+            top: -100%; right: 0;
+            width: 2px; height: 100%;
+            background: linear-gradient(180deg, transparent, var(--neon-color, #0284c7));
+            animation: neon-loop-right 1.5s linear infinite;
+            animation-delay: 0.375s;
+        }
+        @keyframes neon-loop-right {
+            0% { top: -100%; }
+            50%, 100% { top: 100%; }
+        }
+
+        /* Bottom Border running from Right to Left */
+        .neon-dept-btn span:nth-child(3) {
+            bottom: 0; right: -100%;
+            width: 100%; height: 2px;
+            background: linear-gradient(270deg, transparent, var(--neon-color, #0284c7));
+            animation: neon-loop-bottom 1.5s linear infinite;
+            animation-delay: 0.75s;
+        }
+        @keyframes neon-loop-bottom {
+            0% { right: -100%; }
+            50%, 100% { right: 100%; }
+        }
+
+        /* Left Border running from Bottom to Top */
+        .neon-dept-btn span:nth-child(4) {
+            bottom: -100%; left: 0;
+            width: 2px; height: 100%;
+            background: linear-gradient(360deg, transparent, var(--neon-color, #0284c7));
+            animation: neon-loop-left 1.5s linear infinite;
+            animation-delay: 1.125s;
+        }
+        @keyframes neon-loop-left {
+            0% { bottom: -100%; }
+            50%, 100% { top: -100%; }
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#1E293B] selection:bg-sky-500 selection:text-white">
+
+    <header class="border-b border-[#E2E8F0] bg-[#FFFFFF]/90 backdrop-blur-md py-6 w-full shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col items-center justify-center space-y-4">
+            <div class="flex flex-col items-center justify-center text-center space-y-2">
+                <div class="space-y-1">
+                    <h1 class="algerian-style text-2xl md:text-3xl lg:text-4xl font-extrabold text-[#0284c7] tracking-wide uppercase">
+                        South Asian University
+                    </h1>
+                    <span class="algerian-style block text-sm md:text-base font-bold uppercase tracking-widest text-[#64748B]">
+                        Research & Development Division
+                    </span>
+                </div>
+            </div>
+            <nav class="flex items-center justify-center space-x-6 sm:space-x-10 text-xs sm:text-sm font-bold text-[#64748B] uppercase tracking-wider pt-2">
+                <a href="#overview" class="hover:text-sky-600 transition-colors border-b-2 border-transparent hover:border-sky-600 pb-1">Overview</a>
+                <a href="#explorer" class="hover:text-sky-600 transition-colors border-b-2 border-transparent hover:border-sky-600 pb-1">Research Matrix</a>
+                <a href="#positions" class="hover:text-sky-600 transition-colors border-b-2 border-transparent hover:border-sky-600 pb-1">Admissions</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="overview" class="max-w-7xl mx-auto px-6 pt-16 pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-6 space-y-6 lg:sticky lg:top-28">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest bg-sky-50 text-sky-600 border border-sky-200 px-4 py-2 rounded-sm shadow-sm">
+                    ⚡ Knowledge Without Borders
+                </span>
+                <h2 class="serif-title text-4xl md:text-5xl lg:text-7xl text-[#0F172A] leading-[1.08] tracking-tight">
+                    Research Shaping the <br><span class="italic text-sky-600">SAARC Region</span>.
+                </h2>
+                <p class="text-lg text-[#475569] max-w-xl leading-relaxed font-light">
+                    An international university established by the eight member nations of South Asia. We foster advanced transdisciplinary networks spanning AI computational engines, technological discoveries, and comparative regional policy frameworks.
+                </p>
+                
+                <div class="pt-6 flex flex-col sm:flex-row sm:items-center space-y-4 sm:space-y-0 sm:space-x-6 border-t border-[#E2E8F0] w-full">
+                    <div class="flex items-center border border-[#E2E8F0] bg-[#FFFFFF] p-1 focus-within:border-sky-500 transition-all shadow-sm rounded-sm w-full sm:w-auto sm:max-w-xs">
+                        <input type="text" placeholder="Search papers or labs..." class="w-full px-3 py-2 text-sm bg-transparent outline-none text-[#0F172A] placeholder-slate-400">
+                        <button class="bg-[#0284c7] text-white px-4 py-2 text-xs font-semibold uppercase tracking-wider hover:bg-sky-600 transition-colors rounded-sm">Search</button>
+                    </div>
+                    <div class="flex items-center space-x-3 bg-[#FFFFFF] border border-[#E2E8F0] p-4 shadow-sm w-full sm:w-auto">
+                        <div class="flex-none w-10 h-10 bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center font-bold text-sm rounded-full pulse-active">8</div>
+                        <div class="flex-1">
+                            <span class="block text-sm font-semibold text-[#0F172A]">SAARC Nations</span>
+                            <span class="block text-xs text-[#64748B]">Jointly Mandated Hub</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 grid grid-cols-2 gap-4 lg:gap-6 mt-12 lg:mt-0">
+                <div class="col-span-2 aspect-[16/10] bg-[#FFFFFF] border border-[#E2E8F0] shadow-md smooth-card group hover:shadow-lg rounded-sm overflow-hidden relative">
+                    <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQ7K9VaxfpJ58psXojAIQTmohXMfS3kIhh_7W8E4Q35RXMQsKTKZ0KcS3XhgijdaufsTWUepo54eN0q3E0" alt="Lab Research at SAU" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#FFFFFF] via-[#FFFFFF]/30 to-transparent p-6 flex flex-col justify-end">
+                        <span class="text-xs font-bold uppercase tracking-widest text-sky-700">Faculty of Life Sciences & Biotechnology</span>
+                        <h4 class="serif-title text-2xl text-slate-900 mt-1">Advanced Cellular Signaling Core</h4>
+                    </div>
+                </div>
+
+                <div class="bg-[#FFFFFF] border border-[#E2E8F0] p-6 shadow-sm smooth-card hover:shadow-md hover:border-sky-500 group rounded-sm">
+                    <span class="block text-3xl font-light tracking-tight text-[#0F172A] serif-title mb-1 group-hover:text-sky-600 transition-colors">8</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Core Specialised Departments</span>
+                </div>
+
+                <div class="aspect-square bg-[#FFFFFF] border border-[#E2E8F0] shadow-sm rounded-sm overflow-hidden group hover:border-sky-500 smooth-card relative">
+                   <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcTj_eeC_-31IsQ9l3-wRvyOFgx-ry3NWojFFoFkvG-sb78H_ETNWZz_B07PHpcdoP03SXVn4ZGz4K33PBs" alt="Computing Labs" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                    <div class="absolute inset-x-0 bottom-0 bg-white/90 p-3 text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <span class="text-[10px] font-bold text-slate-800 uppercase tracking-wider">Faculty of Computer Science</span>
+                    </div>
+                </div>
+
+                <div class="col-span-2 bg-gradient-to-r from-sky-600 to-blue-700 border border-sky-600 p-6 shadow-md smooth-card rounded-sm group relative overflow-hidden">
+                    <div class="relative z-10 flex flex-col justify-between h-full py-2">
+                        <span class="block text-4xl font-light tracking-tight text-white serif-title mb-1">M.Sc, BS-MS & PhD</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-sky-100">International Research Programs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPLORER SECTION WITH LIGHT BACKGROUND & SHARP NETWORK LINES -->
+    <section id="explorer" class="bg-[#F1F5F9] text-slate-800 py-16 relative overflow-hidden border-t border-b border-[#E2E8F0]">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-sky-200/40 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-200/40 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            
+            <div class="mb-12 border-b border-[#E2E8F0] pb-8 text-center lg:text-left">
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-700 block mb-6">Quick Department Filter</span>
+                <div class="flex flex-wrap gap-3 justify-center lg:justify-start">
+                    
+                    <button onclick="filterCluster('all')" id="btn-all" class="neon-dept-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-sm" style="--neon-color: #0284c7;">
+                        <span></span><span></span><span></span><span></span>All Focus Areas
+                    </button>
+                    
+                    <button onclick="filterCluster('cs')" id="btn-cs" class="neon-dept-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-sm" style="--neon-color: #0369a1;">
+                        <span></span><span></span><span></span><span></span>Computer Science
+                    </button>
+                    
+                    <button onclick="filterCluster('management')" id="btn-management" class="neon-dept-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-sm" style="--neon-color: #4338ca;">
+                        <span></span><span></span><span></span><span></span>Management
+                    </button>
+                    
+                    <button onclick="filterCluster('bsms')" id="btn-bsms" class="neon-dept-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-sm" style="--neon-color: #6d28d9;">
+                        <span></span><span></span><span></span><span></span>BS-MS
+                    </button>
+                    
+                    <button onclick="filterCluster('legalstudies')" id="btn-legalstudies" class="neon-dept-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-sm" style="--neon-color: #b45309;">
+                        <span></span><span></span><span></span><span></span>Legal Studies
+                    </button>
+                    
+                    <button onclick="filterCluster('law')" id="btn-law" class="neon-dept-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-sm" style="--neon-color: #b91c1c;">
+                        <span></span><span></span><span></span><span></span>Law
+                    </button>
+                    
+                    <button onclick="filterCluster('lifescience')" id="btn-lifescience" class="neon-dept-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-sm" style="--neon-color: #047857;">
+                        <span></span><span></span><span></span><span></span>Life Science
+                    </button>
+                    
+                    <button onclick="filterCluster('mathematics')" id="btn-mathematics" class="neon-dept-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-sm" style="--neon-color: #0e7490;">
+                        <span></span><span></span><span></span><span></span>Mathematics
+                    </button>
+                    
+                    <button onclick="filterCluster('artdesign')" id="btn-artdesign" class="neon-dept-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-sm" style="--neon-color: #be185d;">
+                        <span></span><span></span><span></span><span></span>Art & Design
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Left Interactive Networking Space (Lightened Canvas backdrop) -->
+                <div class="lg:col-span-6 bg-[#FFFFFF] border border-[#E2E8F0] rounded-sm relative shadow-sm overflow-hidden min-h-[520px] flex flex-col">
+                    <div class="absolute top-4 left-4 z-20 flex items-center space-x-2 bg-sky-600 px-3 py-1.5 border border-sky-500 rounded-sm shadow-sm">
+                        <span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+                        <span id="telemetry-status" class="text-[9px] font-mono tracking-widest text-white font-bold uppercase">Click Node To View Real Papers</span>
+                    </div>
+                    <canvas id="clusterCanvas" class="w-full flex-grow cursor-pointer relative z-10"></canvas>
+                </div>
+
+                <!-- Right Live Core Data Deck (Clean Light Paper Design) -->
+                <div class="lg:col-span-6 flex flex-col bg-[#FFFFFF] border border-[#E2E8F0] p-6 lg:p-8 rounded-sm shadow-sm relative min-h-[520px] max-h-[520px]">
+                    <div class="absolute inset-0 opacity-[0.04] bg-[linear-gradient(to_right,#0284c7_1px,transparent_1px),linear-gradient(to_bottom,#0284c7_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none"></div>
+
+                    <div class="border-b border-[#E2E8F0] pb-4 mb-4 flex-none">
+                        <span id="active-tag" class="text-[9px] font-bold uppercase tracking-widest bg-sky-50 border border-sky-200 text-sky-700 px-2 py-0.5 rounded-sm">
+                            Academic Cluster
+                        </span>
+                        <h3 id="active-title" class="serif-title font-bold text-xl lg:text-2xl text-slate-900 mt-2 transition-all duration-300">
+                            South Asian Academic Network
+                        </h3>
+                        <p id="active-desc" class="text-xs text-slate-500 font-light mt-1 line-clamp-2">
+                            Select an active core department node on the canvas network or filter list to extract live published manuscripts.
+                        </p>
+                    </div>
+
+                    <div id="papers-scroll-area" class="flex-grow overflow-y-auto custom-scroll space-y-4 pr-1"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMISSIONS MATRIX STATUS (LIGHT HIGH-CONTRAST STRUCTURE) -->
+    <section id="positions" class="max-w-7xl mx-auto px-6 py-20">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-10 text-center lg:text-left gap-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-700 bg-sky-50 border border-sky-200 px-3 py-1 rounded-sm">Admissions Dashboard</span>
+                <h2 class="serif-title text-3xl md:text-4xl text-slate-900 mt-3">Open Research Positions & Fellowships</h2>
+                <p class="text-sm text-slate-500 mt-2 font-light">Applications are filtered via centralized entrance frameworks across SAARC member country systems.</p>
+            </div>
+            <div class="flex-none">
+                <a href="#apply-portal" class="inline-block bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs uppercase tracking-widest px-6 py-3 rounded-sm shadow-md border border-sky-600 transition-colors">
+                    Central Admission Portal ↗
+                </a>
+            </div>
+        </div>
+
+        <div class="bg-[#FFFFFF] border border-[#E2E8F0] rounded-sm shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[750px]">
+                <thead>
+                    <tr class="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                        <th class="p-4">Department / Program</th>
+                        <th class="p-4">Classification</th>
+                        <th class="p-4">Available Seats</th>
+                        <th class="p-4">Status Threshold</th>
+                        <th class="p-4 text-right">Action Routing</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[#E2E8F0] text-sm text-slate-700">
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="p-4 font-semibold text-slate-900">Computer Science (AI & Botnet Analytics Track)</td>
+                        <td class="p-4 text-xs font-mono text-slate-500">Ph.D. Fellowship</td>
+                        <td class="p-4 text-xs font-medium text-sky-600">04 Open Seats</td>
+                        <td class="p-4"><span class="px-2 py-1 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase rounded-sm">Accepting Apps</span></td>
+                        <td class="p-4 text-right">
+                            <button class="bg-[#F1F5F9] hover:bg-sky-600 text-slate-700 hover:text-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-sm transition-all border border-slate-200 hover:border-sky-400 shadow-sm">Apply Now</button>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="p-4 font-semibold text-slate-900">Integrated Science Frameworks (BS-MS Program)</td>
+                        <td class="p-4 text-xs font-mono text-slate-500">Undergraduate Degree</td>
+                        <td class="p-4 text-xs font-medium text-slate-500">SAARC Quota Distribution</td>
+                        <td class="p-4"><span class="px-2 py-1 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase rounded-sm">Accepting Apps</span></td>
+                        <td class="p-4 text-right">
+                            <button class="bg-[#F1F5F9] hover:bg-sky-600 text-slate-700 hover:text-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-sm transition-all border border-slate-200 hover:border-sky-400 shadow-sm">Apply Now</button>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="p-4 font-semibold text-slate-900">Biotechnology & Cellular Signaling Systems</td>
+                        <td class="p-4 text-xs font-mono text-slate-500">M.Sc. Research Track</td>
+                        <td class="p-4 text-xs font-medium text-amber-600">02 Seats Remaining</td>
+                        <td class="p-4"><span class="px-2 py-1 text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 uppercase rounded-sm">Closing Soon</span></td>
+                        <td class="p-4 text-right">
+                            <button class="bg-[#F1F5F9] hover:bg-amber-600 text-slate-700 hover:text-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-sm transition-all border border-slate-200 hover:border-amber-400 shadow-sm">Apply Now</button>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="p-4 font-semibold text-slate-400">Transboundary Water Law & Comparative Legal Systems</td>
+                        <td class="p-4 text-xs font-mono text-slate-400">LLM Master Program</td>
+                        <td class="p-4 text-xs font-medium text-slate-400">Allocation Closed</td>
+                        <td class="p-4"><span class="px-2 py-1 text-[10px] font-bold bg-slate-100 text-slate-400 border border-slate-200 uppercase rounded-sm">Filled / Closed</span></td>
+                        <td class="p-4 text-right">
+                            <button disabled class="bg-slate-100 text-slate-400 px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-sm border border-slate-200 cursor-not-allowed">Closed</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- FOOTER TERMINAL -->
+    <footer class="border-t border-[#E2E8F0] bg-[#FFFFFF] py-8 text-center text-xs text-[#64748B] tracking-wide">
+        <p>© 2026 South Asian University. Institutional Hub Maintained by R&D Portal Web Infrastructure.</p>
+    </footer>
+
+    <!-- CANVAS INTERACTIVE SCRIPT ARCHITECTURE -->
+    <script>
+        const canvas = document.getElementById('clusterCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let nodes = [];
+        let currentFilter = 'all';
+        let mouse = { x: null, y: null };
+
+        const database = {
+            all: {
+                tag: "Academic Cluster",
+                title: "South Asian Academic Network",
+                desc: "Click on any specific department node or use the attractive quick buttons up top to explore real indexed research journals.",
+                papers: [
+                    { title: "Building Cross-Border Knowledge Topologies in South Asia", authors: "Dr. A. R. Rahman et al.", journal: "SAARC Academic Review, 2026", abstract: "An analytical study modeling deep infrastructural knowledge data relays across modern intergovernmental boundaries." },
+                    { title: "Regional Trade Harmonization and Digital Currencies", authors: "Prof. Priya Sharma", journal: "Journal of South Asian Microeconomics, 2025", abstract: "Examines the fiscal impact of cross-border financial architectures in expanding local trade systems." }
+                ]
+            },
+            cs: { tag: "Computer Science", title: "Department of Computer Science", desc: "Advancing foundational research profiles in computational distributed nodes, next-generation deep learning networks, and threat analysis frameworks.", papers: [{ title: "Botnet Behavioral Fingerprinting Using Recurrent Graph Architectures", authors: "R. Kumar, Dr. S. Computer", journal: "IEEE Transactions on Cyber Security, 2026", abstract: "A novel graph parsing methodology identifying bot behaviors through deep sequential link inspection routines." }, { title: "Localized Cloud Provisioning Layer for Distributed Regional Nodes", authors: "Amit Verma, Prof. H. Khan", journal: "International Journal of High Performance Systems, 2025", abstract: "Developing lightweight virtualization runtimes optimization protocols under fluctuating bandwidth margins." }] },
+            management: { tag: "Management", title: "Department of Management Studies", desc: "Investigating financial technologies, organizational behaviors, and sustainable micro-lending chains across local economies.", papers: [{ title: "Asymmetric Market Shocks and Supply Chain Resiliency in South Asia", authors: "Dr. Sarah Ali, M. Thapa", journal: "Harvard Business Regional Review, 2026", abstract: "Analysing operational buffers against resource scarcity patterns within industrial corridors." }, { title: "FinTech Penetration Metrics in Semi-Urban Demographics", authors: "Prof. K. C. Chakrabarty", journal: "Journal of Emerging Market Finance, 2025", abstract: "A comprehensive data tracking metrics model outlining user trust mechanics in electronic mobile wallets." }] },
+            bsms: { tag: "BS-MS", title: "Integrated Faculty of Science (BS-MS)", desc: "Bridging core primary foundational sciences with multi-disciplinary applied laboratory discovery streams.", papers: [{ title: "Synthesis Spectra of Quantum Dots for Photovoltaic Cell Applications", authors: "Ananya Roy, Dr. V. Swaminathan", journal: "Journal of Chemical Physics Letters, 2026", abstract: "Investigating light harvesting optimization limits through engineered crystal semiconductor lattice modifications." }, { title: "Thermodynamic Modeling of Non-Linear Fluid Oscillations", authors: "S. Jayaraman", journal: "Letters in Mathematical Physics, 2025", abstract: "A comprehensive derivation framework for boundary wave interactions inside highly pressurized closed channels." }] },
+            legalstudies: { tag: "Legal Studies", title: "Faculty of Legal Studies", desc: "Pioneering research tracks tracking Public International Law, transnational legal policies, and comparative humanitarian legislation.", papers: [{ title: "Transboundary Water Resource Accords: A Comparative SAARC Assessment", authors: "Prof. Mukund Rao", journal: "International Law Quarterly, 2026", abstract: "Evaluating river dispute reconciliation mechanics under modern ecological shifting paradigms." }, { title: "Harmonizing Intellectual Property Laws in Cross-Border Regional Trade", authors: "Dr. Fatima Bhutto", journal: "South Asian Law Review, 2025", abstract: "A strategic overview of industrial patent enforcement alignment across early developing member blocks." }] },
+            law: { tag: "Law", title: "Department of Law", desc: "Focusing on local constitutional mechanisms, jurisprudence analytics, criminal justice systems, and civil rights profiles.", papers: [{ title: "Constitutional Safeguards and Environmental Mandates: A Regional View", authors: "Justice (Retd) S. K. Sinha", journal: "Journal of Comparative Jurisprudence, 2026", abstract: "Examines the growing operational trends of judicial activism regarding citizen climate health guarantees." }, { title: "Alternative Dispute Resolution (ADR) Efficiency Factors in Commercial Torts", authors: "Rohan Das, Dr. L. Mishra", journal: "Arbitration Law Journal, 2025", abstract: "Quantifying settlement acceleration indexes using structured neutral evaluation techniques." }] },
+            lifescience: { tag: "Life Science", title: "Faculty of Life Sciences & Biotechnology", desc: "Unlocking biological insights via molecular epidemiology, disease tracking mechanisms, and structural biochemistry frameworks.", papers: [{ title: "Structural Mapping of Viral Glycoprotein Targets in Tropical Epizootics", authors: "Dr. Neha Kapoor, Prof. S. Wickramasinghe", journal: "Nature Molecular Virology, 2026", abstract: "Utilizing high-resolution cryo-electron microscopy models to isolate structural weak points against cell entry." }, { title: "CRISPR-Cas9 Target Modifications for Enhanced Salt-Tolerance in Local Strains", authors: "Rahul Bose, Dr. G. Patwardhan", journal: "Plant & Cell Physiology Research, 2025", abstract: "Gene editing arrays engineered to enhance cell resilience in heavily logged coastal soil areas." }] },
+            mathematics: { tag: "Mathematics", title: "Department of Mathematics", desc: "Exploring topological systems, advanced stochastic calculus models, data analytics computations, and numerical systems.", papers: [{ title: "Stochastic Differential Modeling of Epidemic Propagation Waves", authors: "Prof. Alok Gupta, T. De Silva", journal: "SIAM Journal on Applied Mathematics, 2026", abstract: "Deriving deterministic boundary thresholds to predict geographic movement vectors under randomized contact fields." }, { title: "Convergence Constants in Non-Euclidean Manifold Approximations", authors: "Dr. Emily J.", journal: "Annals of Pure Mathematics, 2025", abstract: "Formulating novel algebraic bounds limiting distortion errors in structural high-dimensional mapping manifolds." }] },
+            artdesign: { tag: "Art & Design", title: "Department of Art & Design", desc: "Analyzing regional visual cultures, historical craftsmanship heritage preservation, and modern interaction semantics.", papers: [{ title: "Visual Semiotics of Folk Architecture Heritage Records", authors: "Meera Sen, Prof. Zainal Abedin", journal: "International Journal of Cultural Design, 2026", abstract: "Documenting spatial design templates and color iconography systems preserved across historical community dwellings." }, { title: "Ergonomics and Interface Metaphors in Literacy Applications", authors: "Arjun Malhotra", journal: "Design Interaction Quarterly, 2025", abstract: "Evaluating interactive usability friction metrics for non-textual icon designs across rural school ecosystems." }] }
+        };
+
+        const rawNodes = [
+            { id: 'cs', label: 'Computer Science', field: 'cs', size: 40, baseColor: '#0284c7', highlightColor: '#0369a1' },
+            { id: 'management', label: 'Management', field: 'management', size: 40, baseColor: '#4F46E5', highlightColor: '#3730a3' },
+            { id: 'bsms', label: 'BS-MS', field: 'bsms', size: 40, baseColor: '#7C3AED', highlightColor: '#5b21b6' },
+            { id: 'legalstudies', label: 'Legal Studies', field: 'legalstudies', size: 40, baseColor: '#D97706', highlightColor: '#92400e' },
+            { id: 'law', label: 'Law', field: 'law', size: 40, baseColor: '#DC2626', highlightColor: '#991b1b' },
+            { id: 'lifescience', label: 'Life Science', field: 'lifescience', size: 40, baseColor: '#059669', highlightColor: '#065f46' },
+            { id: 'mathematics', label: 'Mathematics', field: 'mathematics', size: 40, baseColor: '#0891B2', highlightColor: '#075985' },
+            { id: 'artdesign', label: 'Art & Design', field: 'artdesign', size: 40, baseColor: '#DB2777', highlightColor: '#9d174d' }
+        ];
+
+        function resize() {
+            const box = canvas.parentElement;
+            canvas.width = box.clientWidth;
+            canvas.height = box.clientHeight;
+            initializeNodes();
+        }
+
+        class ClusterNode {
+            constructor(data, index) {
+                this.id = data.id;
+                this.label = data.label;
+                this.field = data.field;
+                this.size = data.size;
+                this.baseColor = data.baseColor;
+                this.highlightColor = data.highlightColor;
+                
+                const cols = 4;
+                const row = Math.floor(index / cols);
+                const col = index % cols;
+                
+                this.x = (canvas.width / cols) * (col + 0.5) + (Math.random() - 0.5) * 20;
+                this.y = (canvas.height / 2) * (row + 0.5) + (Math.random() - 0.5) * 20;
+                
+                this.vx = (Math.random() - 0.5) * 1.2;
+                this.vy = (Math.random() - 0.5) * 1.2;
+                this.alpha = 1;
+                this.isHovered = false;
+            }
+
+            update() {
+                if (this.x - this.size < 0) { this.x = this.size; this.vx *= -1; }
+                if (this.x + this.size > canvas.width) { this.x = canvas.width - this.size; this.vx *= -1; }
+                if (this.y - this.size < 0) { this.y = this.size; this.vy *= -1; }
+                if (this.y + this.size > canvas.height) { this.y = canvas.height - this.size; this.vy *= -1; }
+
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (currentFilter === 'all' || this.field === currentFilter) {
+                    this.alpha += (1.0 - this.alpha) * 0.1;
+                } else {
+                    this.alpha += (0.35 - this.alpha) * 0.1;
+                }
+
+                if (mouse.x !== null && mouse.y !== null) {
+                    let dx = this.x - mouse.x;
+                    let dy = this.y - mouse.y;
+                    this.isHovered = Math.sqrt(dx * dx + dy * dy) < this.size;
+                } else {
+                    this.isHovered = false;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+
+                const isActive = this.isHovered && (currentFilter === 'all' || this.field === currentFilter);
+
+                if (isActive) {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size + 5, 0, Math.PI * 2);
+                    ctx.strokeStyle = this.highlightColor;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.baseColor;
+                ctx.shadowBlur = isActive ? 12 : 2;
+                ctx.shadowColor = this.baseColor;
+                ctx.fill();
+
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 9.5px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                
+                const words = this.label.split(' ');
+                if(words.length > 1) {
+                    ctx.fillText(words[0], this.x, this.y - 6);
+                    ctx.fillText(words.slice(1).join(' '), this.x, this.y + 6);
+                } else {
+                    ctx.fillText(this.label, this.x, this.y);
+                }
+
+                ctx.restore();
+            }
+        }
+
+        function resolveCollisions() {
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    let nodeA = nodes[i];
+                    let nodeB = nodes[j];
+
+                    let dx = nodeB.x - nodeA.x;
+                    let dy = nodeB.y - nodeA.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    let minDist = nodeA.size + nodeB.size + 15;
+
+                    if (distance < minDist) {
+                        let overlap = minDist - distance;
+                        let nx = dx / distance;
+                        let ny = dy / distance;
+
+                        nodeA.x -= nx * (overlap / 2);
+                        nodeA.y -= ny * (overlap / 2);
+                        nodeB.x += nx * (overlap / 2);
+                        nodeB.y += ny * (overlap / 2);
+
+                        let kx = nodeA.vx - nodeB.vx;
+                        let ky = nodeA.vy - nodeB.vy;
+                        let p = 2 * (nx * kx + ny * ky) / 2;
+
+                        nodeA.vx -= p * nx;
+                        nodeA.vy -= p * ny;
+                        nodeB.vx += p * nx;
+                        nodeB.vy += p * ny;
+                    }
+                }
+            }
+        }
+
+        function initializeNodes() {
+            nodes = rawNodes.map((data, index) => new ClusterNode(data, index));
+        }
+
+        window.addEventListener('resize', resize);
+        
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+        });
+
+        canvas.addEventListener('click', () => {
+            if (mouse.x === null) return;
+            let clickedNode = nodes.find(n => {
+                let dx = n.x - mouse.x;
+                let dy = n.y - mouse.y;
+                return Math.sqrt(dx * dx + dy * dy) < n.size;
+            });
+
+            if (clickedNode && (currentFilter === 'all' || clickedNode.field === currentFilter)) {
+                filterCluster(clickedNode.id);
+            }
+        });
+
+        canvas.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+
+        function updateResearchUI(id) {
+            const data = database[id];
+            if (!data) return;
+            
+            document.getElementById('active-tag').innerText = data.tag;
+            document.getElementById('active-title').innerText = data.title;
+            document.getElementById('active-desc').innerText = data.desc;
+            
+            const container = document.getElementById('papers-scroll-area');
+            container.innerHTML = '';
+            
+            data.papers.forEach(paper => {
+                const card = document.createElement('div');
+                card.className = "bg-[#F8FAFC] border border-[#E2E8F0] p-4 rounded-sm transition-all duration-200 hover:border-sky-500 hover:bg-slate-50 group shadow-sm";
+                card.innerHTML = `
+                    <span class="text-[10px] text-sky-600 font-mono font-bold tracking-wider block mb-1">${paper.journal}</span>
+                    <h4 class="text-sm font-bold text-slate-900 group-hover:text-sky-600 transition-colors duration-200">${paper.title}</h4>
+                    <span class="block text-xs text-slate-500 mt-0.5 font-medium">By ${paper.authors}</span>
+                    <p class="text-xs text-slate-600 font-light mt-2 leading-relaxed">${paper.abstract}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterCluster(category) {
+            currentFilter = category;
+            const allCats = ['all', 'cs', 'management', 'bsms', 'legalstudies', 'law', 'lifescience', 'mathematics', 'artdesign'];
+            
+            allCats.forEach(cat => {
+                const btn = document.getElementById(`btn-${cat}`);
+                if (!btn) return;
+
+                if (cat === category) {
+                    btn.classList.add('active-lock');
+                } else {
+                    btn.classList.remove('active-lock');
+                }
+            });
+
+            document.getElementById('telemetry-status').innerText = category === 'all' ? "Click Node To View Real Papers" : `Filtering: ${category.toUpperCase()}`;
+            updateResearchUI(category);
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            nodes.forEach(node => node.update());
+            resolveCollisions();
+
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    let dx = nodes[j].x - nodes[i].x;
+                    let dy = nodes[j].y - nodes[i].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 160) {
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.moveTo(nodes[i].x, nodes[i].y);
+                        ctx.lineTo(nodes[j].x, nodes[j].y);
+                        ctx.strokeStyle = `rgba(2, 132, 199, ${0.15 * (1 - distance/160)})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                }
+            }
+            nodes.forEach(node => node.draw());
+            requestAnimationFrame(animate);
+        }
+
+        setTimeout(() => {
+            resize();
+            filterCluster('all');
+            animate();
+        }, 100);
+    </script>
+</body>
+</html>
